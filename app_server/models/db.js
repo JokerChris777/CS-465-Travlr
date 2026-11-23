@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 const host = process.env.DB_HOST || '127.0.0.1';
-const dbURI = `mongodb://${host}/travlr`;
+const dbURI = 'mongodb://chrispat_db_user:CMyl2vzm9genChsh@ac-jrzafhr-shard-00-00.disevbn.mongodb.net:27017,ac-jrzafhr-shard-00-01.disevbn.mongodb.net:27017,ac-jrzafhr-shard-00-02.disevbn.mongodb.net:27017/travlr?ssl=true&replicaSet=atlas-3keopa-shard-0&authSource=admin';
 const readLine = require('readline');
 
 // Build the connection string and set the connection timeout.
