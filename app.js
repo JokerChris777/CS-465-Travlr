@@ -7,6 +7,10 @@ const hbs = require('hbs');
 
 const indexRouter = require('./app_server/routes/index');
 const travelRouter = require('./app_server/routes/travel');
+const apiRouter = require('./app_api/routes/index');
+
+// Bring in the database
+require('./app_api/models/db');
 
 const app = express();
 
@@ -21,6 +25,16 @@ app.use(logger('dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
+
+// Enable CORS
+app.use('/api', (req, res, next) => {
+  res.header('Access-Control-Allow-Origin', 'http://localhost:4200');
+  res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept');
+  res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE');
+  next();
+});
+
+app.use('/api', apiRouter);
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/', indexRouter);
