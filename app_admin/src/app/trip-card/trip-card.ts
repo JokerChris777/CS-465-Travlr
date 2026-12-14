@@ -2,6 +2,7 @@ import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { Router } from '@angular/router';
 import { Trip } from '../models/trip';
 import { TripData } from '../services/trip-data';
+import { Authentication } from '../services/authentication';
 
 @Component({
   selector: 'app-trip-card',
@@ -15,8 +16,13 @@ export class TripCard {
 
   constructor(
     private router: Router,
-    private tripDataService: TripData
+    private tripDataService: TripData,
+    private authenticationService: Authentication
   ) {}
+
+  public isLoggedIn(): boolean {
+    return this.authenticationService.isLoggedIn();
+  }
 
   public editTrip(trip: Trip): void {
     localStorage.removeItem('tripCode');

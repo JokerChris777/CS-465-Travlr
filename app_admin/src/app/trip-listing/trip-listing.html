@@ -1,4 +1,4 @@
-<div class="mb-3">
+<div *ngIf="isLoggedIn()" class="mb-3">
   <button (click)="addTrip()" class="btn btn-primary">Add Trip</button>
 </div>
 <div class="row row-cols-1 row-cols-md-3 g-4">
